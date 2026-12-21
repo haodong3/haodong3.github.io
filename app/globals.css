@@ -246,6 +246,12 @@
     margin-top: 4px;
   }
 
+  .project-back-link {
+    align-self: flex-start;
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
   .publication-list {
     display: flex;
     flex-direction: column;
