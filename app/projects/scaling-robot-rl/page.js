@@ -2,7 +2,7 @@ import Link from "next/link";
 import Overview from "@/data/projects/scaling-robot-rl/Overview.mdx";
 import { personalInfo } from "@/website.config";
 
-const title = "Scaling Robot RL Environments with Fine-Grained Control";
+const title = "Fine-Grained Rollout Control in Batched Simulators for Robot RL";
 const authors = ["Haodong Zheng", "Yueyang Pan", "Xiaozhe Yao", "Sanidhya Kashyap"];
 
 export const metadata = {
