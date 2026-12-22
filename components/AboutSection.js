@@ -6,19 +6,35 @@ import {
   RiGithubFill,
   RiLinkedinBoxFill,
   RiTwitterXLine,
-  RiFileUserLine,
 } from '@remixicon/react';
+
+// "CV" in a filled rounded square, sized and styled like the LinkedIn box icon.
+function CvIcon({ size = 24, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" />
+      <text
+        x="12"
+        y="16.2"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fill="var(--page-background)"
+      >
+        CV
+      </text>
+    </svg>
+  );
+}
 
 const profileIcons = {
   'Google Scholar': RiGraduationCapFill,
   GitHub: RiGithubFill,
   LinkedIn: RiLinkedinBoxFill,
   X: RiTwitterXLine,
-  CV: RiFileUserLine,
+  CV: CvIcon,
 };
-
-// Profiles shown with a text label next to their icon.
-const labeledProfiles = new Set(['CV']);
 
 export default function AboutSection() {
   const email = personalInfo.socialMedia.find((social) => social.name === 'Email');
@@ -53,19 +69,16 @@ export default function AboutSection() {
           <ul className="profile-links" aria-label="Profiles" role="list">
             {profiles.map((social) => {
               const Icon = profileIcons[social.name];
-              const labeled = labeledProfiles.has(social.name);
               return (
                 <li key={social.name}>
                   <a
                     href={social.url}
-                    className={labeled ? 'profile-link-labeled' : undefined}
-                    aria-label={labeled ? undefined : social.name}
+                    aria-label={social.name}
                     title={social.name}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {Icon && <Icon size={22} aria-hidden="true" focusable="false" />}
-                    {(labeled || !Icon) && <span>{social.name}</span>}
+                    {Icon ? <Icon size={22} aria-hidden="true" focusable="false" /> : social.name}
                   </a>
                 </li>
               );

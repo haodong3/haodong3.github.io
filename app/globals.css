@@ -182,12 +182,6 @@
     white-space: nowrap;
   }
 
-  .profile-links a.profile-link-labeled {
-    gap: 6px;
-    padding-inline: 10px;
-    border: 1px solid currentColor;
-  }
-
   .profile-links a:hover {
     background: var(--surface-hover);
   }
