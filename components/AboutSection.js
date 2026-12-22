@@ -14,11 +14,11 @@ const profileIcons = {
   GitHub: RiGithubFill,
   LinkedIn: RiLinkedinBoxFill,
   X: RiTwitterXLine,
-  Resume: RiFileUserLine,
+  CV: RiFileUserLine,
 };
 
 // Profiles shown with a text label next to their icon.
-const labeledProfiles = new Set(['Resume']);
+const labeledProfiles = new Set(['CV']);
 
 export default function AboutSection() {
   const email = personalInfo.socialMedia.find((social) => social.name === 'Email');
