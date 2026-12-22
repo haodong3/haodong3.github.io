@@ -19,6 +19,7 @@ export const personalInfo = {
       url: 'https://www.linkedin.com/in/haodongzheng/',
     },
     { name: 'X', url: 'https://x.com/zhd000' },
+    { name: 'Resume', url: '/haodong_resume.pdf' },
   ],
 };
 

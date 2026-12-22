@@ -6,6 +6,7 @@ import {
   RiGithubFill,
   RiLinkedinBoxFill,
   RiTwitterXLine,
+  RiFileUserLine,
 } from '@remixicon/react';
 
 const profileIcons = {
@@ -13,7 +14,11 @@ const profileIcons = {
   GitHub: RiGithubFill,
   LinkedIn: RiLinkedinBoxFill,
   X: RiTwitterXLine,
+  Resume: RiFileUserLine,
 };
+
+// Profiles shown with a text label next to their icon.
+const labeledProfiles = new Set(['Resume']);
 
 export default function AboutSection() {
   const email = personalInfo.socialMedia.find((social) => social.name === 'Email');
@@ -48,16 +53,19 @@ export default function AboutSection() {
           <ul className="profile-links" aria-label="Profiles" role="list">
             {profiles.map((social) => {
               const Icon = profileIcons[social.name];
+              const labeled = labeledProfiles.has(social.name);
               return (
                 <li key={social.name}>
                   <a
                     href={social.url}
-                    aria-label={social.name}
+                    className={labeled ? 'profile-link-labeled' : undefined}
+                    aria-label={labeled ? undefined : social.name}
                     title={social.name}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {Icon ? <Icon size={22} aria-hidden="true" focusable="false" /> : social.name}
+                    {Icon && <Icon size={22} aria-hidden="true" focusable="false" />}
+                    {(labeled || !Icon) && <span>{social.name}</span>}
                   </a>
                 </li>
               );
